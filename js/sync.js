@@ -4,7 +4,7 @@
 const Sync = (() => {
   const CFG = window.PLBOOK_CONFIG || {};
   const enabled = !!(CFG.supabaseUrl && CFG.supabaseKey);
-  const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js';
+  const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js';
   const SNAPKEY = 'plbook.snap';
   const SEP = '\u0001';
   const ARR = ['soldiers', 'counselings', 'evals', 'awards', 'promotions', 'profiles', 'absences', 'rst', 'drills', 't2tTasks', 'dutyDetails',
@@ -159,10 +159,15 @@ const Sync = (() => {
   async function init() {
     if (!enabled) { setStatus('off'); return; }
     try {
+      // a tapped sign-in link comes back as #access_token=... (or #error_description=... if it expired)
+      const authHash = /access_token=|error_description=/.test(location.hash);
+      const linkErr = authHash ? new URLSearchParams(location.hash.slice(1)).get('error_description') : null;
       await loadLib();
-      sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } });
       const { data } = await sb.auth.getSession();
       session = data.session;
+      if (authHash) history.replaceState(null, '', location.pathname + location.search + '#/account');
+      if (linkErr) UI.toast(`Sign-in link didn't work: ${linkErr}. Request a new one.`);
       sb.auth.onAuthStateChange((ev, ses) => {
         const was = session && session.user.id; session = ses;
         if (ev === 'SIGNED_IN' && ses && ses.user.id !== was) afterLogin();

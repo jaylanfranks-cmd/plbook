@@ -5,11 +5,13 @@ V.account = { t: 'Account', g: 'Settings', r() {
   if (!Sync.enabled) return `${UI.head('Online account')}${UI.card('Not set up yet', '<p>The online database is not connected yet. Until it is, everything saves on this device only.</p>')}`;
   const ses = Sync.session, m = Sync.member;
   if (!ses) {
-    return `${UI.head('Sign in', 'No password. We email you a 6-digit code.')}
-      ${UI.card(st.sent ? `Code sent to ${U.esc(st.email)}` : 'Your email', st.sent
-        ? `<form data-submit="accVerify" class="inlineform"><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" aria-label="Code from email" required><button class="btn primary">Sign in</button></form>
-           <p class="muted small">Check spam if it doesn't show up. The email also has a link you can tap instead. <a href="#" data-act="accBack">Use a different email</a></p>`
-        : `<form data-submit="accSend" class="inlineform"><input name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" required value="${U.esc(st.email || '')}"><button class="btn primary">Email me a code</button></form>
+    return `${UI.head('Sign in', 'No password. We email you a sign-in link.')}
+      ${UI.card(st.sent ? `Email sent to ${U.esc(st.email)}` : 'Your email', st.sent
+        ? `<p><b>Open the email on this device and tap the link.</b> It brings you right back here, signed in.</p>
+           <p class="muted small">If the email shows a code instead of a link, enter it here:</p>
+           <form data-submit="accVerify" class="inlineform"><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Code from email" aria-label="Code from email" required><button class="btn">Sign in with code</button></form>
+           <p class="muted small">Check spam if it doesn't show up within a minute. <a href="#" data-act="accBack">Use a different email</a></p>`
+        : `<form data-submit="accSend" class="inlineform"><input name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" required value="${U.esc(st.email || '')}"><button class="btn primary">Email me a sign-in link</button></form>
            <p class="muted small">Your PL adds your email first; then you sign in here and see your squad.</p>`)}`;
   }
   if (!m) {
@@ -39,7 +41,7 @@ V.account = { t: 'Account', g: 'Settings', r() {
 
 const accTry = fn => async (el, e) => { try { await fn(el, e); } catch (err) { UI.toast(err.message || String(err)); console.error(err); } };
 Object.assign(ACTS, {
-  accSend: accTry(async f => { const email = f.elements.email.value.trim(); const st = UI.vs('account'); st.email = email; await Sync.sendCode(email); st.sent = true; App.render(); UI.toast('Code sent. Check your email.'); }),
+  accSend: accTry(async f => { const email = f.elements.email.value.trim(); const st = UI.vs('account'); st.email = email; await Sync.sendCode(email); st.sent = true; App.render(); UI.toast('Sent. Check your email.'); }),
   accVerify: accTry(async f => { await Sync.verify(UI.vs('account').email, f.elements.code.value.trim()); UI.vs('account').sent = false; }),
   accBack: () => { UI.vs('account').sent = false; App.render(); },
   accRetry: accTry(async () => { location.reload(); }),

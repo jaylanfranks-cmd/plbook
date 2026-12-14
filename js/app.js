@@ -23,7 +23,7 @@ const svg = g => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[g]}</svg>`;
 
 const App = (() => {
   let main;
-  const parse = () => { const h = location.hash.replace(/^#\/?/, '').split('/'); return [h[0] || 'dash', decodeURIComponent(h[1] || '')]; };
+  const parse = () => { const h = location.hash.replace(/^#\/?/, '').split('/'); if (h[0].includes('=')) return ['account', '']; return [h[0] || 'dash', decodeURIComponent(h[1] || '')]; };
 
   function roleOptions() {
     const S = Store.get(), cur = S.meta.role;

@@ -17,13 +17,14 @@ const Store = (() => {
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { console.error(e); } }
   const persistSoon = U.debounce(persist, 120);
   const tellSync = () => { if (typeof Sync !== 'undefined') Sync.changed(); };
+  const tellFiles = () => { if (typeof Files !== 'undefined') Files.changed(); };   // computer version: Office files follow every change, local or synced
   /* fromRemote = the change came from the online database, so do not send it back */
-  function save(fromRemote) { index(); persistSoon(); if (!fromRemote) tellSync(); }
-  function reset() { const role = s && s.meta.role; s = Seed.make(); if (role) s.meta.role = role; persist(); index(); tellSync(); }
+  function save(fromRemote) { index(); persistSoon(); if (!fromRemote) tellSync(); tellFiles(); }
+  function reset() { const role = s && s.meta.role; s = Seed.make(); if (role) s.meta.role = role; persist(); index(); tellSync(); tellFiles(); }
   function replace(obj, fromRemote) {
     if (!obj || !obj.soldiers) throw new Error('Not a PL Book file');
     const role = s && s.meta.role; s = obj; s.v = Seed.VERSION; if (role && !fromRemote) s.meta.role = role;
-    persist(); index(); if (!fromRemote) tellSync();
+    persist(); index(); if (!fromRemote) tellSync(); tellFiles();
   }
 
   const get = () => s;

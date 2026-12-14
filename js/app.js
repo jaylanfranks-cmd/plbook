@@ -90,6 +90,7 @@ const App = (() => {
     document.getElementById('role').addEventListener('change', e => { Store.get().meta.role = e.target.value; Store.save(); chrome(); render(); UI.toast(`Viewing as ${e.target.selectedOptions[0].text}`); });
     render();
     Sync.init();
+    if (typeof Files !== 'undefined') Files.init();
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
   }
   return { init, render, chrome };

@@ -187,6 +187,7 @@ V.settings = { t: 'Settings & data', r() {
       <div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>Item</th><th>Group</th><th>Due every (days)</th><th>Warn (days before)</th><th>ND</th><th></th></tr></thead><tbody>${ri}</tbody></table></div>
       ${can ? '<button class="btn small" data-act="riAdd">+ Item</button>' : ''}`)}
     ${UI.card('Away codes', `<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>Code</th><th>Meaning</th><th></th></tr></thead><tbody>${ac}</tbody></table></div>${can ? '<button class="btn small" data-act="acAdd">+ Code</button>' : ''}`)}
+    ${typeof Files !== 'undefined' ? Files.card() : ''}
     ${UI.card('Online account', `<p>${U.esc(Sync.LABEL[Sync.status])}${Sync.member ? ` · ${U.esc(Sync.unitName)}` : ''}</p><p><a class="btn primary" href="#/account">${Sync.member ? 'Account & members' : 'Sign in'}</a></p>`)}
     ${UI.card('Your data', `<p>${Sync.member ? 'Your platoon is saved online and on this device.' : 'Everything is saved on this device right now.'} Back it up, move it to another device, or start fresh.</p>
       <p><button class="btn" data-act="export">Download a backup (.json)</button>

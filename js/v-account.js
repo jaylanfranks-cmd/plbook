@@ -5,14 +5,14 @@ V.account = { t: 'Account', g: 'Settings', r() {
   if (!Sync.enabled) return `${UI.head('Online account')}${UI.card('Not set up yet', '<p>The online database is not connected yet. Until it is, everything saves on this device only.</p>')}`;
   const ses = Sync.session, m = Sync.member;
   if (!ses) {
-    return `${UI.head('Sign in', 'No password. We email you a sign-in link.')}
-      ${UI.card(st.sent ? `Email sent to ${U.esc(st.email)}` : 'Your email', st.sent
+    return `<div class="crest"><img src="icons/icon.svg" alt="" width="64" height="64"><h1>PL Book</h1><p>${U.esc(S.meta.unit)}</p></div>
+      <div class="signin">${UI.card(st.sent ? `Email sent to ${U.esc(st.email)}` : 'Sign in', st.sent
         ? `<p><b>Open the email on this device and tap the link.</b> It brings you right back here, signed in.</p>
            <p class="muted small">If the email shows a code instead of a link, enter it here:</p>
            <form data-submit="accVerify" class="inlineform"><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="Code from email" aria-label="Code from email" required><button class="btn">Sign in with code</button></form>
            <p class="muted small">Check spam if it doesn't show up within a minute. <a href="#" data-act="accBack">Use a different email</a></p>`
         : `<form data-submit="accSend" class="inlineform"><input name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" required value="${U.esc(st.email || '')}"><button class="btn primary">Email me a sign-in link</button></form>
-           <p class="muted small">Your PL adds your email first; then you sign in here and see your squad.</p>`)}`;
+           <p class="muted small">No password. We email you a one-time sign-in link. Your PL adds your email first; then you sign in here and see your squad.</p>`)}</div>`;
   }
   if (!m) {
     return `${UI.head('Almost there', `Signed in as ${U.esc(ses.user.email)}`, '<button class="btn" data-act="accOut">Sign out</button>')}

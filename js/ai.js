@@ -1,5 +1,5 @@
 'use strict';
-/* The assistant. With the AI connected (Grok, through the plbook-ai server function) it answers anything:
+/* The assistant. With the AI connected (Gemini free tier by default, through the plbook-ai server function) it answers anything:
    regs, MP tactics, the app, your platoon, and drafts DA forms. Without it, it still answers from your data and the reference library. */
 const Ask = (() => {
   const FN = 'plbook-ai';
@@ -175,10 +175,11 @@ ${shareData() ? `Platoon data (only what this user's role can see):\n${snapshot(
     return UI.card('AI assistant', `<p>${U.esc(st)} Until it's connected, the assistant still answers from your platoon data and the reference library.</p>
       <label class="chkline"><input type="checkbox" data-act="askData"${shareData() ? ' checked' : ''}> <span>Send platoon data (names, readiness, status; never phone numbers) with questions. Turn off before real PII unless your unit has approved this AI.</span></label>
       <details><summary><b>One-time setup (about 10 minutes, PL only)</b></summary><ol class="small">
-        <li>Get a Grok API key at <a href="https://console.x.ai" target="_blank" rel="noopener">console.x.ai</a>. It is paid per use; set a monthly limit there.</li>
+        <li>Get a free Gemini API key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (Google account; free tier, daily limits). Google may use free-tier questions to improve its products, so keep platoon data off once real names are in.</li>
         <li>In your Supabase project: <b>Edge Functions</b> > <b>Deploy a new function</b> > <b>Via editor</b>. Name it <code>plbook-ai</code>, paste the code from
           <a href="https://github.com/jaylanfranks-cmd/plbook/blob/main/supabase/functions/plbook-ai/index.ts" target="_blank" rel="noopener">supabase/functions/plbook-ai/index.ts</a>, and Deploy.</li>
-        <li><b>Edge Functions</b> > <b>Secrets</b>: add <code>XAI_API_KEY</code> with your key. You type the key there yourself; it never goes in the app.</li>
+        <li><b>Edge Functions</b> > <b>Secrets</b>: add <code>AI_API_KEY</code> (your key: you type it there yourself; it never goes in the app),
+          <code>AI_BASE_URL</code> = <code>https://generativelanguage.googleapis.com/v1beta/openai</code>, <code>AI_MODEL</code> = <code>gemini-3.8-flash</code>, <code>AI_REASONING</code> = <code>low</code>.</li>
         <li>Come back here and tap Test.</li></ol></details>
       <p><button class="btn" data-act="askTest"${online() ? '' : ' disabled'}>Test</button> <button class="btn primary" data-act="askOpen">Open the assistant</button></p>`);
   }

@@ -16,8 +16,9 @@ V.roster = { t: 'Roster', r() {
     { l: 'ETS', v: r => r.ets, h: r => { const l = U.daysLeft(r.ets); return r.ets ? `${U.fmt(r.ets)}${l != null && l < 180 ? ' ' + U.pill(`${l}d`, 'amber') : ''}` : ''; } },
   ];
   rows = UI.filterRows('roster', rows, cols, SC.soldiers);
-  return `${UI.head('Roster', 'One entry per Soldier. Every other page pulls names from here.')}
-    ${UI.toolbar('roster', { add: UI.canAdd(SC.soldiers) ? 'soldiers' : '', squads: Store.isLeader(), count: `${rows.length} Soldiers` })}
+  return `${UI.head('Roster', 'One entry per Soldier. Every other page pulls names from here.',
+      UI.canAdd(SC.soldiers) ? '<button class="btn primary" data-act="addSoldier">+ Add Soldier</button>' : '')}
+    ${UI.toolbar('roster', { squads: Store.isLeader(), count: `${rows.length} Soldiers` })}
     ${UI.table('roster', rows, cols, { rowAttr: r => `data-act="go" data-href="#/soldier/${r.id}"` })}`;
 } };
 

@@ -84,7 +84,7 @@ const UI = (() => {
     const first = m.querySelector('input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled])');
     if (first && matchMedia('(pointer:fine)').matches) first.focus();
   }
-  function close() { const m = $m(); m.hidden = true; m.innerHTML = ''; document.body.classList.remove('modal-open'); }
+  function close() { const m = $m(); m.hidden = true; m.innerHTML = ''; document.body.classList.remove('modal-open'); if (typeof Refs !== 'undefined') Refs.close(); }
 
   function input(f, v, dis) {
     const d = `${dis ? ' disabled' : ''} aria-label="${U.esc(f.l)}"`, req = f.req ? ' required' : '';
@@ -106,6 +106,7 @@ const UI = (() => {
       <div class="fgrid">${sc.fields.map(f => input(f, data[f.k], !can)).join('')}</div>
       <div class="factions">${can ? '<button class="btn primary" type="submit">Save</button>' : '<span class="muted">View only for your role.</span>'}
       ${id && can ? '<button type="button" class="btn danger" data-act="del">Delete</button>' : ''}<button type="button" class="btn" data-act="close">Close</button></div></form>`);
+    if (typeof Refs !== 'undefined') Refs.formOpened($m().querySelector('form'));   // training events: show matching TMs and regs
   }
   function saveForm(form) {
     const sc = SC[form.dataset.sc], S = Store.get(), id = form.dataset.id;

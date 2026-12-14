@@ -8,7 +8,7 @@ const Sync = (() => {
   const SNAPKEY = 'plbook.snap';
   const SEP = '\u0001';
   const ARR = ['soldiers', 'counselings', 'evals', 'awards', 'promotions', 'profiles', 'absences', 'rst', 'drills', 't2tTasks', 'dutyDetails',
-    'dutyLog', 'orders', 'taskings', 'tasks', 'vehicles', 'faults', 'services', 'items', 'plan90', 'nco', 'quickwins', 'milestones', 'packing'];
+    'dutyLog', 'orders', 'taskings', 'tasks', 'vehicles', 'faults', 'services', 'items', 'plan90', 'nco', 'quickwins', 'milestones', 'packing', 'forms'];
   const CONFIG = ['readinessItems', 'awayCodes', 'docs'];
   let sb = null, session = null, member = null, unitName = '', status = enabled ? 'starting' : 'off', statusMsg = '';
   let snap = new Map(), pushing = false, again = false, channel = null, members = [], invites = [];
@@ -243,7 +243,7 @@ const Sync = (() => {
 
   return {
     get enabled() { return enabled; }, get status() { return status; }, get statusMsg() { return statusMsg; }, get member() { return member; },
-    get session() { return session; }, get unitName() { return unitName; }, get members() { return members; }, get invites() { return invites; },
+    get session() { return session; }, get client() { return sb; }, get unitName() { return unitName; }, get members() { return members; }, get invites() { return invites; },
     _t: { flatten, applyRow, skeleton, sig }, LABEL, init, changed: () => { if (ready()) pushSoon(); }, push, sendCode, verify, signOut, createUnit, invite, removeInvite, removeMember, setMember, loadMembers, setStatus,
   };
 })();

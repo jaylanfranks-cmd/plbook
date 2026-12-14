@@ -403,7 +403,7 @@ const Seed = (() => {
       meta: { unit: '1st PLT, 999th MP CO (SAMPLE)', company: '999th MP CO', battalion: '000th MP BN (sample)', state: 'State (sample)',
         pl: '2LT Doe', psg: 'SFC Roe', armory: 'Armory (sample)', role: 'PL', planStart: D(-12), amberDays: 3,
         squads: ['PLT HQ', ...squads], teams: ['HQ', 'A', 'B', 'C'], counselDays: 90, counselWarn: 14, evalSuspense: 30, unexWarn: 5, unexMax: 9 },
-      readinessItems: READINESS, awayCodes: AWAY, soldiers, readiness, counselings, evals, awards, promotions, profiles, absences,
+      readinessItems: READINESS, awayCodes: AWAY, forms: [], soldiers, readiness, counselings, evals, awards, promotions, profiles, absences,
       drills, attendance, rst, t2tTasks, t2tCells, dutyDetails, dutyLog, orders, taskings, tasks, vehicles, faults, services, items,
       plan90, nco, quickwins, atStatus, packing, milestones, docs, recall: { started: '', reached: {} },
     };

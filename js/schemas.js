@@ -136,5 +136,7 @@ const SC = {
   milestones: { coll: 'milestones', title: 'AT milestone', leaderEdit: 1, fields: [
     { k: 'tminus', l: 'Days before AT (e.g. -90)', t: 'number', req: 1 }, { k: 'what', l: 'Milestone', req: 1 },
     { k: 'status', l: 'Status', t: 'select', o: ['Not started', 'In progress', 'Done'] }] },
+  // DA form worksheets (js/forms.js draws them; this only says who sees and edits them)
+  forms: { coll: 'forms', title: 'Form', squadOf: r => (Store.soldier(r.soldierId) || {}).squad || r.squad || null, fields: [] },
 };
 for (const [k, v] of Object.entries(SC)) v.key = k;

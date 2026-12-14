@@ -12,10 +12,10 @@ const ICON = {
 };
 const NAV = [
   ['Home', [['dash', 'Dashboard'], ['agenda', 'Calendar'], ['alert', 'Alert roster']]],
-  ['People', [['roster', 'Roster'], ['readiness', 'Readiness'], ['counseling', 'Counseling'], ['evals', 'NCOER / OER'], ['awards', 'Awards'], ['promotions', 'Promotions & schools'], ['out', "Who's out"], ['profiles', 'Profiles']]],
+  ['People', [['roster', 'Roster'], ['addsoldier', 'Add Soldier'], ['readiness', 'Readiness'], ['counseling', 'Counseling'], ['evals', 'NCOER / OER'], ['awards', 'Awards'], ['promotions', 'Promotions & schools'], ['out', "Who's out"], ['profiles', 'Profiles']]],
   ['Schedule', [['attendance', 'Drill attendance & RST'], ['t2t', 'Troop to task'], ['duty', 'Duty roster'], ['taskings', 'Taskings'], ['drills', 'Drill schedule']]],
   ['Equipment', [['maint', 'Maintenance meeting'], ['fleet', 'Fleet'], ['faults', 'Faults (5988-E)'], ['services', 'Services'], ['hr', 'Hand receipt & CDO gear']]],
-  ['Plan', [['plan90', 'First 90 days'], ['nco', 'NCO 1-on-1s'], ['quickwins', 'Quick wins'], ['at', 'Annual training'], ['conop', 'CONOP builder'], ['taskord', 'TASKORD builder'], ['trainplan', 'Training plan']]],
+  ['Plan', [['plan90', 'First 90 days'], ['nco', 'NCO 1-on-1s'], ['quickwins', 'Quick wins'], ['at', 'Annual training'], ['conop', 'CONOP builder'], ['taskord', 'TASKORD builder'], ['trainplan', 'Training plan'], ['forms', 'DA forms']]],
   ['Settings', [['settings', 'Settings & data'], ['account', 'Account & members']]],
 ];
 const GROUP_OF = Object.fromEntries(NAV.flatMap(([g, items]) => items.map(([k]) => [k, g])));
@@ -57,6 +57,7 @@ const App = (() => {
     try { html = v.r(param); } catch (e) { console.error(e); html = `<div class="card"><h3>Something broke on this page</h3><pre>${U.esc(e.stack || e)}</pre></div>`; }
     main.innerHTML = `${subnav(g, route)}<div class="view">${html}</div>`;
     document.title = `${v.t || 'PL Book'} · PL Book`;
+    document.body.dataset.route = route;
     document.querySelectorAll('#side a').forEach(x => x.classList.toggle('on', x.dataset.r === route));
     document.querySelectorAll('#tabbar a').forEach(x => x.classList.toggle('on', x.dataset.g === g));
     if (fid) { const el = document.getElementById(fid); if (el) { el.focus(); if (pos != null) try { el.setSelectionRange(pos, pos); } catch (e) {} } }
@@ -68,7 +69,10 @@ const App = (() => {
     Store.load();
     main = document.getElementById('main');
     chrome();
-    addEventListener('hashchange', () => { render(); main.scrollTop = 0; window.scrollTo(0, 0); });
+    addEventListener('hashchange', () => { if (typeof Refs !== 'undefined') Refs.close(); render(); main.scrollTop = 0; window.scrollTo(0, 0); });
+    on('keydown', e => {   // "/" opens the assistant from anywhere (not while typing)
+      if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && typeof Ask !== 'undefined') { e.preventDefault(); Ask.open(); }
+    });
     on('click', e => {
       const link = e.target.closest('a[href]');
       if (link && !link.dataset.act) return;                 // plain links (even inside clickable rows) just navigate
@@ -84,6 +88,8 @@ const App = (() => {
       const a = e.target;
       if (a.dataset.act === 'search') { UI.vs(a.dataset.key).q = a.value; searchRender(); }
       else if (a.dataset.doc) ACTS.docInput(a);
+      else if (a.dataset.act && ACTS[a.dataset.act] && a.dataset.live) ACTS[a.dataset.act](a, e);
+      if (typeof Refs !== 'undefined' && (a.name || a.dataset.doc)) Refs.onInput(a);
     });
     on('submit', e => { const f = e.target; e.preventDefault(); if (f.classList.contains('form')) UI.saveForm(f); else if (f.dataset.submit && ACTS[f.dataset.submit]) ACTS[f.dataset.submit](f, e); });
     on('keydown', e => { if (e.key === 'Escape' && !document.getElementById('modal').hidden) UI.close(); });
@@ -107,6 +113,24 @@ Object.assign(ACTS, {
   squadf: el => { UI.vs(el.dataset.key).squad = el.value; App.render(); },
   tab: el => { UI.vs(el.dataset.key).tab = el.dataset.v; App.render(); },
   print: () => window.print(),
+  /* the + button: the things you do most, one tap each */
+  quick: () => {
+    const can = k => UI.canAdd(SC[k]);
+    const Q = [
+      ['addSoldier', '', 'Add a Soldier', 'A few plain questions', can('soldiers')],
+      ['new', 'counselings', 'Log a counseling', 'Who, when, key points', can('counselings')],
+      ['new', 'absences', 'Mark someone out', 'Leave, school, conflict', can('absences')],
+      ['go', '#/attendance', 'Take drill attendance', 'Present / excused / unexcused', true],
+      ['new', 'faults', 'Log a fault', '5988-E deficiency', can('faults')],
+      ['new', 'tasks', 'Task owed to me', 'Suspense and owner', can('tasks')],
+      ['go', '#/forms', 'Fill a DA form', '4856, 31, 2062, 2977, 638', true],
+      ['askOpen', '', 'Ask the assistant', 'Regs, tactics, your platoon', true],
+    ].filter(x => x[4]);
+    UI.modal(`<h2>Quick add</h2><div class="quick">${Q.map(([a, v, l, s]) => `<button class="qa" data-act="${a}"${a === 'new' ? ` data-sc="${v}"` : a === 'go' ? ` data-href="${v}"` : ''} data-quick="1"><b>${l}</b><span>${s}</span></button>`).join('')}</div>
+      <div class="factions"><button class="btn" data-act="close">Close</button></div>`);
+  },
 });
+// buttons inside the quick-add sheet close it before they do their thing
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-quick]'); if (b && b.dataset.act !== 'new') UI.close(); }, true);
 
 document.addEventListener('DOMContentLoaded', () => App.init());

@@ -10,9 +10,10 @@ const Store = (() => {
   function load() {
     try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
     if (!s || s.v !== Seed.VERSION) { s = Seed.make(); persist(); }
-    index();
+    fill(); index();
     return s;
   }
+  function fill() { if (!s.forms) s.forms = []; }   // lists added after the first release
   function index() { smap = new Map(s.soldiers.map(x => [x.id, x])); }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { console.error(e); } }
   const persistSoon = U.debounce(persist, 120);
@@ -24,7 +25,7 @@ const Store = (() => {
   function replace(obj, fromRemote) {
     if (!obj || !obj.soldiers) throw new Error('Not a PL Book file');
     const role = s && s.meta.role; s = obj; s.v = Seed.VERSION; if (role && !fromRemote) s.meta.role = role;
-    persist(); index(); if (!fromRemote) tellSync(); tellFiles();
+    fill(); persist(); index(); if (!fromRemote) tellSync(); tellFiles();
   }
 
   const get = () => s;

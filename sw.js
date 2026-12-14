@@ -1,9 +1,9 @@
 /* Offline support: try the network first (always the newest version), fall back to the saved copy when offline.
    The pinned online-database library from the CDN never changes, so it is served from cache first. */
-const CACHE = 'plbook-v5';
+const CACHE = 'plbook-v6';
 const SHELL = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
   'js/config.js', 'js/util.js', 'js/seed.js', 'js/store.js', 'js/schemas.js', 'js/ui.js', 'js/sync.js', 'js/app.js',
-  'js/v-home.js', 'js/v-people.js', 'js/v-sched.js', 'js/v-equip.js', 'js/v-plan.js', 'js/v-account.js', 'js/files.js'];
+  'js/v-home.js', 'js/v-people.js', 'js/v-sched.js', 'js/v-equip.js', 'js/v-plan.js', 'js/v-account.js', 'js/refs.js', 'js/interview.js', 'js/forms.js', 'js/ai.js', 'js/files.js'];
 const CDN = 'https://cdn.jsdelivr.net/';
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

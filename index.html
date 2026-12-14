@@ -22,11 +22,13 @@
   <label class="rolebox" title="Preview what each leader can see.">
     <span>Viewing as</span><select id="role"></select>
   </label>
+  <button class="askbtn" data-act="askOpen" aria-label="Ask the assistant"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>Ask</span></button>
   <a href="#/settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></a>
 </header>
 <nav id="side" aria-label="Main"></nav>
 <main id="main"><p class="boot">Loading…</p></main>
 <nav id="tabbar" aria-label="Sections"></nav>
+<button id="fab" data-act="quick" aria-label="Quick add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <div id="modal" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="js/config.js" defer></script>
@@ -43,6 +45,10 @@
 <script src="js/v-equip.js" defer></script>
 <script src="js/v-plan.js" defer></script>
 <script src="js/v-account.js" defer></script>
+<script src="js/refs.js" defer></script>
+<script src="js/interview.js" defer></script>
+<script src="js/forms.js" defer></script>
+<script src="js/ai.js" defer></script>
 <script src="js/files.js" defer></script>
 </body>
 </html>

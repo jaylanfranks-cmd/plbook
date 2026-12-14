@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#263526">
+<meta name="description" content="Platoon leader's book: roster, readiness, drills, troop to task, taskings, maintenance and planning in one app.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PL Book">
+<title>PL Book</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top">
+  <a href="#/dash" class="brand" aria-label="Dashboard"><img src="icons/icon.svg" alt="" width="28" height="28"><span>PL BOOK</span></a>
+  <span id="unitname" class="unit"></span>
+  <a href="#/account" id="sync" class="sync off"><i></i><span>This device only</span></a>
+  <label class="rolebox" title="Preview what each leader can see.">
+    <span>Viewing as</span><select id="role"></select>
+  </label>
+  <a href="#/settings" class="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></a>
+</header>
+<nav id="side" aria-label="Main"></nav>
+<main id="main"><p class="boot">Loading…</p></main>
+<nav id="tabbar" aria-label="Sections"></nav>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js" defer></script>
+<script src="js/util.js" defer></script>
+<script src="js/seed.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/schemas.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/sync.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/v-home.js" defer></script>
+<script src="js/v-people.js" defer></script>
+<script src="js/v-sched.js" defer></script>
+<script src="js/v-equip.js" defer></script>
+<script src="js/v-plan.js" defer></script>
+<script src="js/v-account.js" defer></script>
+</body>
+</html>
